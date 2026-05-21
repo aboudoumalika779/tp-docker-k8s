@@ -1,0 +1,16 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Partie 3 — ConfigMap
+# kubectl apply -f k8s/part3-config/configmap.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: tp
+  labels:
+    app: hello-world
+data:
+  APP_PORT: "3000"
+  APP_ENV: "production"
+  APP_LOG_LEVEL: "info"
+  APP_REGION: "eu-west-1"

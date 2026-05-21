@@ -1,0 +1,7 @@
+# Namespace dédié au TP — à appliquer en premier
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tp
+  labels:
+    project: tp-docker-k8s

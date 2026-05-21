@@ -1,0 +1,18 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Partie 3 — PersistentVolumeClaim
+# kubectl apply -f k8s/part3-config/pvc.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: app-data-pvc
+  namespace: tp
+  labels:
+    app: hello-world
+spec:
+  accessModes:
+    - ReadWriteOnce     # un seul nœud peut écrire à la fois
+  resources:
+    requests:
+      storage: 1Gi      # 1 GiB de stockage persistant
+  # storageClassName: standard   # décommenter si le cluster a une classe spécifique

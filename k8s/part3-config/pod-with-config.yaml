@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Partie 3 — Pod complet : ConfigMap + Secret (env) + PVC (volume)
+# kubectl apply -f k8s/part3-config/pod-with-config.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-world-full
+  namespace: tp
+  labels:
+    app: hello-world
+spec:
+  containers:
+    - name: hello-world
+      image: hello-world-app:1.0.0
+      imagePullPolicy: IfNotPresent
+      ports:
+        - containerPort: 3000
+
+      # ── Variables d'environnement depuis ConfigMap ───────────────────────
+      envFrom:
+        - configMapRef:
+            name: app-config   # injecte APP_PORT, APP_ENV, APP_LOG_LEVEL, APP_REGION
+        - secretRef:
+            name: app-secret   # injecte DB_USERNAME, DB_PASSWORD
+
+      # ── Montage du PVC comme volume ─────────────────────────────────────
+      volumeMounts:
+        - name: persistent-data
+          mountPath: /app/data   # chemin dans le conteneur
+
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          cpu: "200m"
+          memory: "128Mi"
+
+  volumes:
+    - name: persistent-data
+      persistentVolumeClaim:
+        claimName: app-data-pvc
+
+  restartPolicy: Always

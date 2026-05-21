@@ -1,0 +1,45 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Partie 2 — Manifest Pod
+# kubectl apply -f k8s/part1-pod/pod.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: Pod
+metadata:
+  name: hello-world-pod
+  namespace: tp
+  labels:
+    app: hello-world
+    tier: backend
+spec:
+  containers:
+    - name: hello-world
+      image: hello-world-app:1.0.0
+      imagePullPolicy: IfNotPresent   # utilise l'image locale buildée
+      ports:
+        - containerPort: 3000
+          protocol: TCP
+      envFrom:
+        - configMapRef:
+            name: app-config
+        - secretRef:
+            name: app-secret
+      resources:
+        requests:
+          cpu: "50m"
+          memory: "64Mi"
+        limits:
+          cpu: "200m"
+          memory: "128Mi"
+      livenessProbe:
+        httpGet:
+          path: /health
+          port: 3000
+        initialDelaySeconds: 5
+        periodSeconds: 10
+      readinessProbe:
+        httpGet:
+          path: /health
+          port: 3000
+        initialDelaySeconds: 3
+        periodSeconds: 5
+  restartPolicy: Always

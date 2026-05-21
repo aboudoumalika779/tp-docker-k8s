@@ -1,0 +1,20 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Service ClusterIP — exposition interne au cluster
+# kubectl apply -f k8s/part2-deployment/service-clusterip.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+apiVersion: v1
+kind: Service
+metadata:
+  name: hello-world-clusterip
+  namespace: tp
+  labels:
+    app: hello-world
+spec:
+  type: ClusterIP
+  selector:
+    app: hello-world
+  ports:
+    - name: http
+      protocol: TCP
+      port: 80          # port exposé dans le cluster
+      targetPort: 3000  # port du conteneur
